@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JavaScript One‑Shot Mega Practice — Suraj</title>
+  <style>
+    :root{
+      --bg:#0b1020; --panel:#0f1733; --card:#121c3f; --text:#e7ecff; --muted:#9fb0ff; --accent:#7c9bff; --good:#7CFFB2; --warn:#FFD37C;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji"; background:linear-gradient(180deg,var(--bg),#0d1430 60%); color:var(--text)}
+    header{position:sticky; top:0; z-index:10; backdrop-filter:saturate(160%) blur(8px); background:rgba(10,16,36,.7); border-bottom:1px solid #1b2a66}
+    .wrap{max-width:1200px; margin:auto; padding:16px}
+    h1{font-size:28px; margin:8px 0}
+    .grid{display:grid; grid-template-columns:280px 1fr; gap:18px}
+    nav{position:sticky; top:72px; align-self:start; max-height:calc(100vh - 84px); overflow:auto; padding-right:4px}
+    nav .card{background:var(--panel); border:1px solid #1b2a66; border-radius:16px; padding:10px}
+    nav a{display:block; padding:10px 12px; text-decoration:none; color:var(--muted); border-radius:10px; font-weight:600}
+    nav a:hover{background:#162357; color:var(--text)}
+    main{padding-bottom:80px}
+    section{background:var(--panel); border:1px solid #1b2a66; border-radius:18px; padding:18px; margin-bottom:18px}
+    section h2{margin:0 0 10px 0}
+    .row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .btn{cursor:pointer; border:1px solid #2840a4; background:linear-gradient(180deg,#223487,#1a2a6a); color:var(--text); padding:8px 12px; border-radius:12px; font-weight:700}
+    .btn:hover{filter:brightness(1.1)}
+    .btn.ghost{background:transparent}
+    .muted{color:var(--muted)}
+    .code{background:var(--card); border:1px solid #263a8a; border-radius:14px; padding:12px; overflow:auto}
+    pre{margin:0; white-space:pre-wrap}
+    .out{background:#030614; border:1px solid #1a2a6a; border-radius:14px; padding:10px; min-height:140px; font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}
+    .tag{display:inline-block; padding:4px 8px; border-radius:999px; font-size:12px; border:1px solid #2b45ad; color:#cfe0ff; background:#162357; margin-right:6px}
+    details{background:rgba(255,255,255,0.03); border:1px solid #243a91; border-radius:12px; padding:8px 10px}
+    details>summary{cursor:pointer; font-weight:700}
+    footer{position:sticky; bottom:0; background:rgba(10,16,36,.85); border-top:1px solid #1b2a66}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; background:#0a1436; padding:2px 6px; border:1px solid #233a90; border-radius:6px}
+    .pill{padding:4px 8px;border-radius:999px;border:1px solid #2640a6}
+    .flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap flex" style="justify-content:space-between">
+      <div>
+        <h1>JavaScript One‑Shot Mega Practice</h1>
+        <div class="muted">Zero → Pro in one interactive file • by Suraj’s study buddy 🚀</div>
+      </div>
+      <div class="flex">
+        <button class="btn" onclick="runAll()">▶ Run All Demos</button>
+        <button class="btn ghost" onclick="clearOutput()">🧹 Clear Output</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap grid">
+    <nav>
+      <div class="card">
+        <a href="#basics">1. Basics</a>
+        <a href="#control">2. Control Flow</a>
+        <a href="#functions">3. Functions</a>
+        <a href="#arrays">4. Arrays + Methods</a>
+        <a href="#objects">5. Objects</a>
+        <a href="#dom">6. DOM & Events</a>
+        <a href="#es6">7. ES6+ Features</a>
+        <a href="#advanced">8. Advanced Core</a>
+        <a href="#async">9. Asynchronous JS</a>
+        <a href="#pro">10. Pro‑level Extras</a>
+        <a href="#challenges">Practice Challenges</a>
+        <a href="#output">Console Output</a>
+      </div>
+    </nav>
+
+    <main>
+      <!-- 1. BASICS -->
+      <section id="basics">
+        <h2>1) Basics <span class="tag">syntax</span> <span class="tag">types</span> <span class="tag">operators</span></h2>
+        <div class="row">
+          <button class="btn" onclick="demoBasics()">Run Basics</button>
+        </div>
+        <details style="margin-top:10px"><summary>Show code</summary>
+          <pre class="code"><code>// variables & types
+var oldVar = "I am var"; // function-scoped
+let name = "Suraj";      // block-scoped
+const PI = 3.1416;       // cannot reassign
+
+let num = 10;
+let str = "Hello";
+let bool = true;
+let und;               // undefined
+let nul = null;        // object type by spec quirk
+let arr = [1,2,3];
+let obj = { city: "Mumbai" };
+
+// operators
+let sum = 5 + 3, diff = 5 - 3, mult = 5 * 3, div = 5 / 3, mod = 5 % 3;
+console.log(typeof num, typeof str, typeof nul);
+console.log(sum, diff, mult, div.toFixed(2), mod);
+</code></pre>
+        </details>
+      </section>
+
+      <!-- 2. CONTROL FLOW -->
+      <section id="control">
+        <h2>2) Control Flow <span class="tag">if/switch</span> <span class="tag">loops</span></h2>
+        <div class="row">
+          <button class="btn" onclick="demoControl()">Run Control Flow</button>
+        </div>
+        <details style="margin-top:10px"><summary>Show code</summary>
+          <pre class="code"><code>let age = 20;
+if (age >= 18) console.log("Adult"); else console.log("Minor");
+
+let day = "Mon";
+switch(day){case "Mon": console.log("Work starts"); break; default: console.log("Unknown");}
+
+for (let i=1;i<=3;i++) console.log("for:", i);
+let c=0; while(c<3){ console.log("while:", c); c++; }
+</code></pre>
+        </details>
+      </section>
+
+      <!-- 3. FUNCTIONS -->
+      <section id="functions">
+        <h2>3) Functions <span class="tag">declaration</span> <span class="tag">arrow</span> <span class="tag">default</span></h2>
+        <div class="row">
+          <button class="btn" onclick="demoFunctions()">Run Functions</button>
+        </div>
+        <details style="margin-top:10px"><summary>Show code</summary>
+          <pre class="code"><code>function greet(user){ return `Hello ${user}`; }
+const add = (a,b)=> a+b;
+function multiply(a,b=2){ return a*b; }
+console.log(greet("Suraj"), add(5,7), multiply(4));
+
+// higher-order
+function applyTwice(fn, x){ return fn(fn(x)); }
+console.log(applyTwice(n=>n+1, 5)); // 7
+</code></pre>
+        </details>
+      </section>
+
+      <!-- 4. ARRAYS -->
+      <section id="arrays">
+        <h2>4) Arrays + Methods <span class="tag">map</span> <span class="tag">filter</span> <span class="tag">reduce</span> <span class="tag">sort</span></h2>
+        <div class="row">
+          <button class="btn" onclick="demoArrays()">Run Arrays</button>
+        </div>
+        <details style="margin-top:10px"><summary>Show code</summary>
+          <pre class="code"><code>let a = [10,20,30,40];
+a.push(50); a.pop(); a.unshift(5); a.shift();
+let mapped = a.map(x=>x*2);
+let filtered = a.filter(x=>x>15);
+let found = a.find(x=>x===20);
+let total = a.reduce((acc,x)=>acc+x,0);
+let sorted = [...a].sort((m,n)=>n-m);
+console.log(a, mapped, filtered, found, total, sorted);
+
+// slice vs splice
+let b = [1,2,3,4,5];
+console.log(b.slice(1,4)); // [2,3,4]
+console.log(b.splice(1,2)); // removes [2,3], b becomes [1,4,5]
+console.log(b);
+</code></pre>
+        </details>
+      </section>
+
+      <!-- 5. OBJECTS -->
+      <section id="objects">
+        <h2>5) Objects <span class="tag">methods</span> <span class="tag">destructure</span> <span class="tag">spread/rest</span></h2>
+        <div class="row">
+          <button class="btn" onclick="demoObjects()">Run Objects</button>
+        </div>
+        <details style="margin-top:10px"><summary>Show code</summary>
+          <pre class="code"><code>let user = { name:"Suraj", age:25, greet(){ console.log(`Hi I am ${this.name}`); } };
+user.greet();
+let {name:n, age:a} = user; console.log(n, a);
+let base={x:1,y:2}, extended={...base, z:3}; console.log(extended);
+console.log(Object.keys(user), Object.values(user), Object.entries(user));
+</code></pre>
+        </details>
+      </section>
+
+      <!-- 6. DOM & EVENTS -->
+      <section id="dom">
+        <h2>6) DOM & Events <span class="tag">query</span> <span class="tag">style</span> <span class="tag">event</span></h2>
+        <div class="row">
+          <button class="btn" onclick="demoDOM()">Run DOM Demo</button>
+          <span class="muted">Tip: Click button & type in the input below.</span>
+        </div>
+        <div id="domArea" class="code" style="margin-top:10px">
+          <!-- dynamic dom goes here -->
+        </div>
+      </section>
+
+      <!-- 7. ES6+ FEATURES -->
+      <section id="es6">
+        <h2>7) ES6+ Features <span class="tag">template</span> <span class="tag">optional chaining</span> <span class="tag">classes</span> <span class="tag">modules*</span></h2>
+        <div class="row">
+          <button class="btn" onclick="demoES6()">Run ES6+</button>
+        </div>
+        <details style="margin-top:10px"><summary>Show code</summary>
+          <pre class="code"><code>let city = "Mumbai";
+console.log(`I live in ${city}`);
+let person = { address: { city: "Delhi" } };
+console.log(person?.address?.city);
+let val = null ?? "Default"; console.log(val);
+class Car{ constructor(name){ this.name=name } drive(){ console.log(`${this.name} driving`) } }
+new Car("BMW").drive();
+</code></pre>
+        </details>
+      </section>
+
+      <!-- 8. ADVANCED CORE -->
+      <section id="advanced">
+        <h2>8) Advanced Core <span class="tag">hoisting</span> <span class="tag">closure</span> <span class="tag">this</span> <span class="tag">prototype</span> <span class="tag">event loop</span></h2>
+        <div class="row">
+          <button class="btn" onclick="demoAdvanced()">Run Advanced</button>
+        </div>
+        <details style="margin-top:10px"><summary>Show code</summary>
+          <pre class="code"><code>// hoisting (var is hoisted as undefined)
+console.log(x); var x = 5;
+
+// closure
+function outer(){ let counter=0; return function(){ counter++; console.log(counter); } }
+let inc = outer(); inc(); inc();
+
+// this binding
+let obj = { name:"Suraj", normal(){console.log(this.name)}, arrow:()=>console.log(this.name) };
+obj.normal(); obj.arrow();
+
+// prototype
+function Person(n){ this.name=n }
+Person.prototype.say = function(){ console.log("Hi", this.name) };
+new Person("Asha").say();
+
+// event loop microtask vs macrotask
+console.log("start");
+setTimeout(()=>console.log("timeout"), 0);
+Promise.resolve().then(()=>console.log("promise microtask"));
+console.log("end");
+</code></pre>
+        </details>
+      </section>
+
+      <!-- 9. ASYNC -->
+      <section id="async">
+        <h2>9) Asynchronous JS <span class="tag">callbacks</span> <span class="tag">promises</span> <span class="tag">async/await</span></h2>
+        <div class="row">
+          <button class="btn" onclick="demoAsync()">Run Async</button>
+        </div>
+        <details style="margin-top:10px"><summary>Show code</summary>
+          <pre class="code"><code>// callback
+function later(cb){ setTimeout(()=>cb("done via callback"), 300); }
+later(msg=>console.log(msg));
+
+// promise
+let p = new Promise((res,rej)=> setTimeout(()=>res("done via promise"), 300));
+p.then(console.log);
+
+// async/await
+async function run(){ const x = await new Promise(r=>setTimeout(()=>r(42), 300)); console.log("answer:", x); }
+run();
+</code></pre>
+        </details>
+      </section>
+
+      <!-- 10. PRO EXTRAS -->
+      <section id="pro">
+        <h2>10) Pro‑level Extras <span class="tag">try/catch</span> <span class="tag">JSON</span> <span class="tag">storage</span> <span class="tag">fetch*</span></h2>
+        <div class="row">
+          <button class="btn" onclick="demoPro()">Run Pro Extras</button>
+        </div>
+        <details style="margin-top:10px"><summary>Show code</summary>
+          <pre class="code"><code>// error handling
+try{ JSON.parse('{broken: true}'); } catch(e){ console.log('Caught:', e.message); }
+
+// JSON ok
+const obj = { id:1, name:"Suraj" };
+const s = JSON.stringify(obj); console.log(s); console.log(JSON.parse(s));
+
+// storage
+localStorage.setItem('js-mega-name','Suraj');
+console.log('from storage:', localStorage.getItem('js-mega-name'));
+
+// fetch (commented: requires network & CORS; example only)
+// fetch('https://jsonplaceholder.typicode.com/todos/1').then(r=>r.json()).then(console.log);
+</code></pre>
+        </details>
+      </section>
+
+      <!-- PRACTICE CHALLENGES -->
+      <section id="challenges">
+        <h2>Practice Challenges (click to reveal)</h2>
+        <details>
+          <summary>Easy → Medium</summary>
+          <ol>
+            <li>Reverse a string <code>"mamta"</code> → <code>"atmam"</code> using loop and <code>split().reverse().join()</code> both ways.</li>
+            <li>Count vowels in a sentence.</li>
+            <li>Find max in an array without <code>Math.max</code>.</li>
+            <li>Remove duplicates from array using <code>Set</code> and using <code>reduce</code>.</li>
+            <li>Check palindrome word.</li>
+          </ol>
+        </details>
+        <details>
+          <summary>Advanced</summary>
+          <ol>
+            <li>Implement <code>myMap</code> that works like <code>Array.prototype.map</code>.</li>
+            <li>Write a <code>debounce(fn, delay)</code> utility and use it on an input field.</li>
+            <li>Memoize a heavy function (like Fibonacci).</li>
+            <li>Create a simple Pub/Sub (subscribe, publish).</li>
+            <li>Implement a tiny Promise (<code>MyPromise</code>) with <code>then</code>.</li>
+          </ol>
+        </details>
+      </section>
+
+      <!-- OUTPUT PANEL -->
+      <section id="output">
+        <h2>Console Output</h2>
+        <div class="row" style="margin-bottom:10px">
+          <button class="btn" onclick="copyOutput()">📋 Copy Output</button>
+          <span class="muted">Tip: You can also open DevTools Console (<span class="kbd">F12</span> / <span class="kbd">Ctrl+Shift+I</span>)</span>
+        </div>
+        <div id="out" class="out"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="wrap" style="display:flex; align-items:center; gap:10px; justify-content:space-between">
+      <div class="muted">Made for Suraj • Practice daily • "Zyada code, zyada growth" 💪</div>
+      <div>
+        <span class="pill">JS Version: ES2020+</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- tiny logger ----------
+    const outEl = document.getElementById('out');
+    const log = (...args) => {
+      console.log(...args);
+      const line = document.createElement('div');
+      line.textContent = args.map(x => typeof x === 'object' ? JSON.stringify(x) : String(x)).join(' ');
+      outEl.appendChild(line);
+      outEl.scrollTop = outEl.scrollHeight;
+    };
+    function clearOutput(){ outEl.innerHTML=''; }
+    function copyOutput(){
+      const text = Array.from(outEl.childNodes).map(n=>n.textContent).join('\n');
+      navigator.clipboard.writeText(text).then(()=>{
+        alert('Output copied to clipboard');
+      });
+    }
+
+    // ---------- 1) Basics ----------
+    function demoBasics(){
+      clearOutput();
+      var oldVar = "I am var"; let name = "Suraj"; const PI = 3.1416;
+      let num=10, str='Hello', bool=true, und, nul=null, arr=[1,2,3], obj={city:'Mumbai'};
+      let sum=5+3, diff=5-3, mult=5*3, div=5/3, mod=5%3;
+      log(typeof num, typeof str, typeof nul);
+      log(sum, diff, mult, div.toFixed(2), mod);
+      log(oldVar, name, PI, bool, und, JSON.stringify(arr), JSON.stringify(obj));
+    }
+
+    // ---------- 2) Control Flow ----------
+    function demoControl(){
+      clearOutput();
+      let age=20; log(age>=18? 'Adult':'Minor');
+      let day='Mon';
+      switch(day){ case 'Mon': log('Work starts'); break; default: log('Unknown'); }
+      for(let i=1;i<=3;i++) log('for:', i);
+      let c=0; while(c<3){ log('while:', c); c++; }
+    }
+
+    // ---------- 3) Functions ----------
+    function demoFunctions(){
+      clearOutput();
+      function greet(user){ return `Hello ${user}`; }
+      const add=(a,b)=>a+b; function multiply(a,b=2){ return a*b }
+      log(greet('Suraj')); log(add(5,7)); log(multiply(4));
+      function applyTwice(fn,x){ return fn(fn(x)); }
+      log('applyTwice +1 to 5 →', applyTwice(n=>n+1,5));
+    }
+
+    // ---------- 4) Arrays ----------
+    function demoArrays(){
+      clearOutput();
+      let a=[10,20,30,40]; a.push(50); a.pop(); a.unshift(5); a.shift();
+      let mapped=a.map(x=>x*2), filtered=a.filter(x=>x>15), found=a.find(x=>x===20), total=a.reduce((acc,x)=>acc+x,0), sorted=[...a].sort((m,n)=>n-m);
+      log('a =', JSON.stringify(a));
+      log('mapped =', JSON.stringify(mapped));
+      log('filtered =', JSON.stringify(filtered));
+      log('found =', found);
+      log('total =', total);
+      log('sorted desc =', JSON.stringify(sorted));
+      let b=[1,2,3,4,5]; log('slice(1,4) →', JSON.stringify(b.slice(1,4)));
+      log('splice(1,2) removed →', JSON.stringify(b.splice(1,2)));
+      log('b after splice →', JSON.stringify(b));
+    }
+
+    // ---------- 5) Objects ----------
+    function demoObjects(){
+      clearOutput();
+      let user={ name:'Suraj', age:25, greet(){ log(`Hi I am ${this.name}`) } };
+      user.greet();
+      let {name:n, age:a}=user; log('destructured:', n, a);
+      let base={x:1,y:2}, extended={...base,z:3}; log('spread:', JSON.stringify(extended));
+      log('keys:', JSON.stringify(Object.keys(user)));
+      log('values:', JSON.stringify(Object.values(user)));
+      log('entries:', JSON.stringify(Object.entries(user)));
+    }
+
+    // ---------- 6) DOM & Events ----------
+    function demoDOM(){
+      const el = document.getElementById('domArea');
+      el.innerHTML = `
+        <h3 contenteditable="true" id="title">Edit me ↗ Hello DOM!</h3>
+        <input id="nameInput" placeholder="Type your name" style="padding:8px;border-radius:10px;border:1px solid #2840a4;background:#0c1433;color:#e7ecff" />
+        <button class="btn" id="btn">Greet</button>
+        <div id="greetBox" class="muted" style="margin-top:8px"></div>
+      `;
+      const title=document.getElementById('title');
+      title.style.color = '#cfe0ff';
+      title.style.background = '#0c1433';
+      title.style.padding = '6px 10px';
+      document.getElementById('btn').addEventListener('click', ()=>{
+        const name = document.getElementById('nameInput').value || 'friend';
+        document.getElementById('greetBox').textContent = `Hi ${name}! 👋`;
+        log('DOM greeted:', name);
+      });
+    }
+
+    // ---------- 7) ES6+ ----------
+    function demoES6(){
+      clearOutput();
+      let city='Mumbai'; log(`I live in ${city}`);
+      let person={ address:{ city:'Delhi' } }; log(person?.address?.city);
+      let val = null ?? 'Default'; log('nullish →', val);
+      class Car{ constructor(name){ this.name=name } drive(){ log(`${this.name} driving`) } }
+      new Car('BMW').drive();
+    }
+
+    // ---------- 8) Advanced Core ----------
+    function demoAdvanced(){
+      clearOutput();
+      log('Hoisting demo:');
+      try{ log(x); } catch(e){ log('ReferenceError (let/const):', e.message); }
+      var x = 5; // var is hoisted as undefined (above try/catch isolates effect)
+
+      // closure
+      function outer(){ let counter=0; return ()=>{ counter++; log('counter =', counter); } }
+      const inc = outer(); inc(); inc();
+
+      // this binding
+      let obj={ name:'Suraj', normal(){ log(this.name) }, arrow:()=>log(this.name) };
+      obj.normal(); obj.arrow();
+
+      // prototype
+      function Person(n){ this.name=n }
+      Person.prototype.say=function(){ log('Hi', this.name) }
+      new Person('Asha').say();
+
+      // event loop order
+      log('start');
+      setTimeout(()=>log('timeout macrotask'),0);
+      Promise.resolve().then(()=>log('promise microtask'));
+      log('end');
+    }
+
+    // ---------- 9) Async ----------
+    function demoAsync(){
+      clearOutput();
+      function later(cb){ setTimeout(()=>cb('done via callback'), 300); }
+      later(msg=>log(msg));
+      let p = new Promise(res=> setTimeout(()=>res('done via promise'), 300));
+      p.then(log);
+      (async ()=>{ const x = await new Promise(r=>setTimeout(()=>r(42), 300)); log('answer:', x); })();
+    }
+
+    // ---------- 10) Pro Extras ----------
+    function demoPro(){
+      clearOutput();
+      try{ JSON.parse('{broken: true}'); } catch(e){ log('Caught:', e.message); }
+      const obj={id:1, name:'Suraj'}; const s=JSON.stringify(obj); log('json:', s); log('parsed:', JSON.parse(s));
+      localStorage.setItem('js-mega-name','Suraj');
+      log('from storage:', localStorage.getItem('js-mega-name'));
+      log('Fetch demo commented in code (needs network).');
+    }
+
+    // ---------- Run All ----------
+    function runAll(){
+      clearOutput();
+      demoBasics();
+      demoControl();
+      demoFunctions();
+      demoArrays();
+      demoObjects();
+      demoES6();
+      demoAdvanced();
+      demoAsync();
+      demoPro();
+      // DOM left interactive (does not auto-run)
+    }
+  </script>
+</body>
+</html>
