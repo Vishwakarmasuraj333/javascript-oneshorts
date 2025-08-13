@@ -5,6 +5,48 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JavaScript One‑Shot Mega Practice — Suraj</title>
   <style>
+
+    @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  #content {
+    padding: 10px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .practice-section {
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+  }
+  @media (max-width: 768px) {
+    #content {
+      grid-template-columns: 1fr;
+    }
+    #logo {
+      font-size: 1.5em;
+    }
+  }
+  @media (max-width: 480px) {
+    #logo {
+      font-size: 1.2em;
+    }
+    #logo img {
+      width: 30px;
+      height: 30px;
+    }
+  }
+      #logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    background: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
     :root{
       --bg:#0b1020; --panel:#0f1733; --card:#121c3f; --text:#e7ecff; --muted:#9fb0ff; --accent:#7c9bff; --good:#7CFFB2; --warn:#FFD37C;
     }
@@ -41,8 +83,11 @@
 <body>
   <header>
     <div class="wrap flex" style="justify-content:space-between">
+
       <div>
+          <div id="logo">Vishwakarma Suraj</div>
         <h1>JavaScript One‑Shot Mega Practice</h1>
+       
         <div class="muted">Zero → Pro in one interactive file • by Suraj’s study buddy 🚀</div>
       </div>
       <div class="flex">
@@ -325,8 +370,9 @@ console.log('from storage:', localStorage.getItem('js-mega-name'));
 
   <footer>
     <div class="wrap" style="display:flex; align-items:center; gap:10px; justify-content:space-between">
-      <div class="muted">Made for Suraj • Practice daily • "Zyada code, zyada growth" 💪</div>
+      <div class="muted">Made for Suraj • Practice daily • "Zyada code, zyada growth" 💪 Vishwakarma suraj contact: +9370944696</div>
       <div>
+        
         <span class="pill">JS Version: ES2020+</span>
       </div>
     </div>
@@ -500,6 +546,7 @@ console.log('from storage:', localStorage.getItem('js-mega-name'));
       demoPro();
       // DOM left interactive (does not auto-run)
     }
+    
   </script>
 </body>
 </html>
